@@ -6,7 +6,7 @@
 /*   By: mel-jana <mel-jana@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 18:43:09 by mel-jana          #+#    #+#             */
-/*   Updated: 2026/12/02 18:45:30 by mel-jana         ###   ########.fr       */
+/*   Updated: 2026/12/02 20:22:50 by mel-jana         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,5 +14,7 @@
 
 void    stack_init(t_stack *stack)
 {
-    
+    stack->top = NULL;
+    stack->bottom = NULL;
+    stack->size = 0;
 }
