@@ -6,26 +6,24 @@
 /*   By: mel-jana <mel-jana@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 14:40:27 by mel-jana          #+#    #+#             */
-/*   Updated: 2026/12/03 15:00:51 by mel-jana         ###   ########.fr       */
+/*   Updated: 2026/12/04 15:54:11 by mel-jana         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-int check_duplicate(int argc, char **argv)
-{
-    int i;
-    int j;
+#include "push_swap.h"
 
-    i = 1;
-    while (i < argc)
+int check_duplicate(int num, t_stack *stack)
+{
+    t_node *current;
+
+    if (!stack || stack_is_empty(stack))
+        return (0);
+    current = stack->top;
+    while (current)
     {
-        j = i + 1;
-        while (j < argc)
-        {
-            if (ft_strcmp(argv[i], argv[j]) == 0)
-                return (1);
-            j++;
-        }
-        i++;
+        if (current->value == num)
+            return (1);
+        current = current->next;
     }
     return (0);
 }

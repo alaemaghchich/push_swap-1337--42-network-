@@ -6,15 +6,19 @@
 /*   By: mel-jana <mel-jana@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 14:39:56 by mel-jana          #+#    #+#             */
-/*   Updated: 2026/12/03 14:59:14 by mel-jana         ###   ########.fr       */
+/*   Updated: 2026/12/04 15:54:20 by mel-jana         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
+
+#include "push_swap.h"
 
 int parse_number(char *str, int *value)
 {
     long num;
     int sign;
 
+    if (!str || !value)
+        return (1);
     num = 0;
     sign = 1;
     if (*str == '-' || *str == '+')
@@ -23,6 +27,8 @@ int parse_number(char *str, int *value)
             sign = -1;
         str++;
     }
+    if (!*str)
+        return (1);
     while (*str)
     {
         if (*str < '0' || *str > '9')
