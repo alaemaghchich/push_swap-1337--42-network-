@@ -3,32 +3,30 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mel-jana <mel-jana@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: amaghchi <amaghchi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/02 18:35:03 by mel-jana          #+#    #+#             */
-/*   Updated: 2026/12/02 18:42:50 by mel-jana         ###   ########.fr       */
+/*   Created: 2026/12/03 10:53:58 by amaghchi          #+#    #+#             */
+/*   Updated: 2026/12/04 03:31:47 by amaghchi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef PUSH_SWAP_H
 # define PUSH_SWAP_H
 
+# include "ft_printf/ft_printf.h"
+
 typedef struct s_node
 {
-    int             value;
-    int             index;
-    struct s_node   *next;
-    struct s_node   *prev;
-}   t_node;
+	int				value;
+	struct s_node	*next;
+}					t_node;
 
 typedef struct s_stack
 {
-    t_node  *top;
-    t_node  *bottom;
-    int     size;
-}   t_stack;
+	t_node			*top;
+	int				size;
+}					t_stack;
 
-void    stack_init(t_stack *stack);
-t_node  *stack_new_node(int value);
-
+t_node				*pop_stack(t_stack *stack);
+void				push_stack(t_stack *stack, t_node *new_node);
 #endif
