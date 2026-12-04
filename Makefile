@@ -6,6 +6,7 @@ CPPFLAGS := -I.
 
 SRCS := src/main.c \
 	src/algorithms/indexing.c \
+	src/algorithms/bubble_sort.c \
 	src/operations/push.c \
 	src/operations/reverse_rotate.c \
 	src/operations/rotate.c \
@@ -18,7 +19,8 @@ SRCS := src/main.c \
 	src/stack/stack_free.c \
 	src/stack/stack_init.c \
 	src/stack/stack_is_empty.c \
-	src/stack/stack_new_node.c
+	src/stack/stack_new_node.c \
+	src/stack/stack_utils.c \
 
 OBJS := $(SRCS:.c=.o)
 

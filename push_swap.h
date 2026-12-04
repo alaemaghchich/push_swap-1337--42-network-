@@ -6,7 +6,7 @@
 /*   By: mel-jana <mel-jana@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 18:35:03 by mel-jana          #+#    #+#             */
-/*   Updated: 2026/12/04 17:16:33 by mel-jana         ###   ########.fr       */
+/*   Updated: 2026/12/04 17:48:39 by mel-jana         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,6 +54,8 @@ void    rrr(t_stack *stack_a, t_stack *stack_b);
 int     parse_input(int argc, char **argv, t_stack *stack_a);
 int     check_duplicate(int num, t_stack *stack);
 int     parse_number(char *str, int *value);
+
 void    assign_indexes(t_stack *stack);
+void    bubble_sort(t_stack *stack_a, t_stack *stack_b);
 
 #endif

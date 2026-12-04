@@ -6,7 +6,7 @@
 /*   By: mel-jana <mel-jana@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 11:56:34 by mel-jana          #+#    #+#             */
-/*   Updated: 2026/12/03 12:17:02 by mel-jana         ###   ########.fr       */
+/*   Updated: 2026/12/04 17:45:29 by mel-jana         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,15 +34,18 @@ static void    rotate_stack(t_stack *stack)
 void    ra(t_stack *stack_a)
 {
     rotate_stack(stack_a);
+    write(1, "ra\n", 3);
 }
 
 void    rb(t_stack *stack_b)
 {
     rotate_stack(stack_b);
+    write(1, "rb\n", 3);
 }
 
 void    rr(t_stack *stack_a, t_stack *stack_b)
 {
     rotate_stack(stack_a);
     rotate_stack(stack_b);
+    write(1, "rr\n", 3);
 }

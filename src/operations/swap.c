@@ -6,7 +6,7 @@
 /*   By: mel-jana <mel-jana@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 11:02:17 by mel-jana          #+#    #+#             */
-/*   Updated: 2026/12/03 11:38:32 by mel-jana         ###   ########.fr       */
+/*   Updated: 2026/12/04 17:45:45 by mel-jana         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,15 +37,18 @@ static  void    swap_stack(t_stack *stack)
 void    sa(t_stack *stack_a)
 {
     swap_stack(stack_a);
+    write(1, "sa\n", 3);
 }
 
 void    sb(t_stack *stack_b)
 {
     swap_stack(stack_b);
+    write(1, "sb\n", 3);
 }
 
 void    ss(t_stack *stack_a, t_stack *stack_b)
 {
     swap_stack(stack_a);
     swap_stack(stack_b);
+    write(1, "ss\n", 3);
 }

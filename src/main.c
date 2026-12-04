@@ -6,7 +6,7 @@
 /*   By: mel-jana <mel-jana@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 18:45:04 by mel-jana          #+#    #+#             */
-/*   Updated: 2026/12/04 17:25:42 by mel-jana         ###   ########.fr       */
+/*   Updated: 2026/12/04 17:55:40 by mel-jana         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,6 +36,18 @@ int main(int argc, char **argv)
             current->value, current->index);
         current = current->next;
     }
+
+    if (!stack_is_sorted(&stack_a))
+        bubble_sort(&stack_a, &stack_b);
+
+    printf("Stack A:\n");
+    current = stack_a.top;
+    while (current)
+    {
+        printf("%d ", current->value);
+        current = current->next;
+    }
+    printf("\n");
 
     stack_free(&stack_a);
     stack_free(&stack_b);
