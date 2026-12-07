@@ -1,28 +1,40 @@
 NAME = push_swap
 
-SRCS = stack_operations.c \
-      stack_utils\
+CC = cc
+CFLAGS = -Wall -Wextra -Werror
+
+LIBFTPRINTF = libftprintf.a
+
+SRCS =  ./algos/--simple.c \
+		./algos/count_disorder.c \
+		./operations/push.c \
+		./operations/rev_rotate.c \
+		./operations/rotate.c \
+		./operations/swap.c \
+		checkErr.c \
+		libft_tools.c \
+		push_swap.c \
+		stacks_utils.c 
+
 
 OBJS = $(SRCS:.c=.o)
 
-AR = ar rcs
-
-CFLAGS = -Wall -Wextra -Werror
-
 all: $(NAME)
 
-$(NAME): $(OBJS)
-  $(AR) $(NAME) $(OBJS)
+$(NAME): $(OBJS) $(LIBFTPRINTF)
+	$(CC) $(CFLAGS) $(OBJS) $(LIBFTPRINTF) -o $(NAME)
 
 %.o: %.c
-  cc $(CFLAGS) -c $< -o $@
+	$(CC) $(CFLAGS) -c $< -o $@
 
 clean:
-  rm -f $(OBJS)
+	rm -f $(OBJS)
+	@clear
 
 fclean: clean
-  rm -f $(NAME)
+	rm -f $(NAME)
+	@clear
 
 re: fclean all
 
-.PHONY all clean fclean re
+.PHONY: all clean fclean re

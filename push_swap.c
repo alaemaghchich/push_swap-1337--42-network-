@@ -1,38 +1,36 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_putUnbr.c                                       :+:      :+:    :+:   */
+/*   push_swap.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: amaghchi <amaghchi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/12 12:14:26 by amaghchi          #+#    #+#             */
-/*   Updated: 2026/11/25 10:51:45 by amaghchi         ###   ########.fr       */
+/*   Created: 2026/12/05 20:11:27 by amaghchi          #+#    #+#             */
+/*   Updated: 2026/12/06 20:49:38 by amaghchi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "ft_printf.h"
+#include "push_swap.h"
 
-int	ft_put_u_nbr(t_ui n)
+int	main(int ac, char **av)
 {
-	int		count;
-	t_ui	len;
-	char	*buf;
-
-	if (n == 0)
-		return (ft_putchar('0'));
-	len = ft_nblen(n);
-	buf = malloc((len + 1) * sizeof(char));
-	if (buf == NULL)
-		return (-1);
-	buf[len] = '\0';
-	while (n)
+	t_node *head = NULL;
+	t_stack stack;
+	
+	if (!checkError(ac, av))
 	{
-		buf[--len] = (n % 10) + 48;
-		n /= 10;
+		ft_printf("%s\n" , "Error");
+		exit(EXIT_FAILURE);
 	}
-	count = ft_putstr(buf);
-	if (count == -1)
-		return (-1);
-	free(buf);
-	return (count);
+	stack.top = NULL;
+	stack.size = 0;
+	push_stack(ac, av, &stack);
+	head = stack.top;
+	selection_sort(&stack);
+	while (head)
+	{
+		ft_printf("%d\n", head->value);
+		head = head->next;
+	}
+	ft_printf("stack size : %d\n", stack.size);
 }

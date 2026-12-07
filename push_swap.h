@@ -6,7 +6,7 @@
 /*   By: amaghchi <amaghchi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 10:53:58 by amaghchi          #+#    #+#             */
-/*   Updated: 2026/12/05 11:16:32 by amaghchi         ###   ########.fr       */
+/*   Updated: 2026/12/07 13:38:28 by amaghchi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,13 @@
 #  define MIN -2147483648
 # endif
 
-# include "ft_printf/ft_printf.h"
+# ifndef CMP
+#  define CMP ft_strcmp
+# endif
+
+# include <stdio.h>
+# include <stdlib.h>
+# include <unistd.h>
 
 typedef struct s_node
 {
@@ -35,6 +41,32 @@ typedef struct s_stack
 	int				size;
 }					t_stack;
 
+t_node				*new_node(int value);
 t_node				*pop_stack(t_stack *stack);
-void				push_stack(t_stack *stack, t_node *new_node);
+void				push(t_stack *stack, t_node *new_node);
+void				free_stack(t_stack *stack);
+void				push_stack(int ac, char **av, t_stack *stack);
+
+int					myAtoi(char *s, int *value);
+int					checkError(int ac, char **av);
+
+void				pa(t_stack *a, t_stack *b);
+void				pb(t_stack *b, t_stack *a);
+void				sa(t_stack *stack);
+void				sb(t_stack *stack);
+void				ss(t_stack *a, t_stack *b);
+void				ra(t_stack *stack);
+void				rb(t_stack *stack);
+void				rr(t_stack *a, t_stack *b);
+void				rra(t_stack *stack);
+void				rrb(t_stack *stack);
+void				rrr(t_stack *a, t_stack *b);
+
+double				count_disorder(t_stack *stack);
+void				selection_sort(t_stack *stack);
+int					ft_strcmp(char *s1, char *s2);
+int					ft_printf(char *c, ...);
+int					check_algo(int i, char **av);
+int					is_force_set_in_last_arg(int i, char **av);
+
 #endif

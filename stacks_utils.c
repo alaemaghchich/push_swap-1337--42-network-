@@ -6,7 +6,7 @@
 /*   By: amaghchi <amaghchi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 02:41:29 by amaghchi          #+#    #+#             */
-/*   Updated: 2026/12/05 10:44:19 by amaghchi         ###   ########.fr       */
+/*   Updated: 2026/12/07 13:39:26 by amaghchi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,7 @@ t_node	*new_node(int value)
 	new->next = NULL;
 	return (new);
 }
-void	push_stack(t_stack *stack, t_node *new_node)
+void	push(t_stack *stack, t_node *new_node)
 {
 	if (!stack || !new_node)
 		return ;
@@ -43,26 +43,42 @@ t_node	*pop_stack(t_stack *stack)
 	stack->size--;
 	return (rm);
 }
-int	main(int ac, char **av)
+void	free_stack(t_stack *stack)
 {
-	t_node *head = NULL;
-	t_stack *stack;
-	t_node *new;
-	int i = ac - 1;
-	stack->top = NULL;
-	stack->size = 0;
+	t_node	*tmpo;
 
+	if (!stack)
+		return ;
+	while (stack->size)
+	{
+		tmpo = stack->top;
+		stack->top = stack->top->next;
+		free(tmpo);
+		stack->size--;
+	}
+}
+void	push_stack(int ac, char **av, t_stack *stack)
+{
+	int		i;
+	int		value;
+	t_node	*node;
+
+	if (ac < 2)
+		return ;
+	i = ac - 1;
 	while (i > 0)
 	{
-		new = new_node(atoi(av[i]));
-		push_stack(stack, new);
+		if (is_force_set_in_last_arg(i, av))
+		{
+			i--;
+			continue ;
+		}
+		if (!myAtoi(av[i], &value))
+			return ;
+		node = new_node(value);
+		if (!node)
+			return ;
+		push(stack, node);
 		i--;
 	}
-	head = stack->top;
-	while (head)
-	{
-		ft_printf("%d\n", head->value);
-		head = head->next;
-	}
-	ft_printf("stack size : %d\n", stack->size);
 }
