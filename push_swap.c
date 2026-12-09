@@ -6,27 +6,27 @@
 /*   By: amaghchi <amaghchi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 20:11:27 by amaghchi          #+#    #+#             */
-/*   Updated: 2026/12/06 20:49:38 by amaghchi         ###   ########.fr       */
+/*   Updated: 2026/12/09 17:35:52 by amaghchi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
+
+// void push_swap(int ac, char **av, t_stack *a, t_stack *b);
 int	main(int ac, char **av)
 {
 	t_node *head = NULL;
 	t_stack stack;
 	
-	if (!checkError(ac, av))
+
+	stack_init(&stack);
+	if (!pars_nbr(ac , av, &stack))
 	{
-		ft_printf("%s\n" , "Error");
+		ft_printf("Error\n");
 		exit(EXIT_FAILURE);
 	}
-	stack.top = NULL;
-	stack.size = 0;
-	push_stack(ac, av, &stack);
 	head = stack.top;
-	selection_sort(&stack);
 	while (head)
 	{
 		ft_printf("%d\n", head->value);

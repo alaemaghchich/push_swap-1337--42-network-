@@ -6,7 +6,7 @@
 /*   By: amaghchi <amaghchi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 10:53:58 by amaghchi          #+#    #+#             */
-/*   Updated: 2026/12/07 13:38:28 by amaghchi         ###   ########.fr       */
+/*   Updated: 2026/12/09 17:38:03 by amaghchi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,15 +41,13 @@ typedef struct s_stack
 	int				size;
 }					t_stack;
 
-t_node				*new_node(int value);
-t_node				*pop_stack(t_stack *stack);
-void				push(t_stack *stack, t_node *new_node);
-void				free_stack(t_stack *stack);
-void				push_stack(int ac, char **av, t_stack *stack);
-
+// libft tools
 int					myAtoi(char *s, int *value);
-int					checkError(int ac, char **av);
+char				**ft_split(char *s, char c);
+int					ft_strcmp(char *s1, char *s2);
+void				freedom(char **split, size_t i);
 
+// operations
 void				pa(t_stack *a, t_stack *b);
 void				pb(t_stack *b, t_stack *a);
 void				sa(t_stack *stack);
@@ -62,11 +60,25 @@ void				rra(t_stack *stack);
 void				rrb(t_stack *stack);
 void				rrr(t_stack *a, t_stack *b);
 
+// parsing
+int					check_duplecate(t_stack *stack, int nb);
+int					is_arg_valid(char *str);
+int					pars_nbr(int ac, char **av, t_stack *stack);
+
+// stack
+void				free_stack(t_stack *stack);
+t_node				*new_node(int value);
+void				stack_init(t_stack *stack);
+t_node				*pop_stack(t_stack *stack);
+void				push(t_stack *stack, t_node *new_node);
+void				push_stack(int ac, char **av, t_stack *stack);
+
+// algos
 double				count_disorder(t_stack *stack);
-void				selection_sort(t_stack *stack);
-int					ft_strcmp(char *s1, char *s2);
-int					ft_printf(char *c, ...);
-int					check_algo(int i, char **av);
 int					is_force_set_in_last_arg(int i, char **av);
 
+int					ft_printf(char *c, ...);
+// int					check_algo(int i, char **av);
+// void				selection_sort(t_stack *stack);
+// void				stack_init(t_stack *stack);
 #endif
