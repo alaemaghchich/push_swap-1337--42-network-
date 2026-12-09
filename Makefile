@@ -21,6 +21,7 @@ SRCS := src/main.c \
 	src/stack/stack_is_empty.c \
 	src/stack/stack_new_node.c \
 	src/stack/stack_utils.c \
+	src/algorithms/chunk_sort.c \
 
 OBJS := $(SRCS:.c=.o)
 

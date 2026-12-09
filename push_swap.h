@@ -6,7 +6,7 @@
 /*   By: mel-jana <mel-jana@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 18:35:03 by mel-jana          #+#    #+#             */
-/*   Updated: 2026/12/04 17:48:39 by mel-jana         ###   ########.fr       */
+/*   Updated: 2026/12/09 13:32:52 by mel-jana         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,9 +44,11 @@ void    sb(t_stack *stack_b);
 void    ss(t_stack *stack_a, t_stack *stack_b);
 void    pa(t_stack *stack_a, t_stack *stack_b);
 void    pb(t_stack *stack_a, t_stack *stack_b);
+
 void    ra(t_stack *stack_a);
 void    rb(t_stack *stack_b);
 void    rr(t_stack *stack_a, t_stack *stack_b);
+
 void    rra(t_stack *stack_a);
 void    rrb(t_stack *stack_b);
 void    rrr(t_stack *stack_a, t_stack *stack_b);
@@ -57,5 +59,9 @@ int     parse_number(char *str, int *value);
 
 void    assign_indexes(t_stack *stack);
 void    bubble_sort(t_stack *stack_a, t_stack *stack_b);
+int     get_chunk_size(int size);
+void    push_chunks(t_stack *a, t_stack *b, int chunk_size);
+void    push_back_to_a(t_stack *a, t_stack *b);
+void    chunk_sort(t_stack *a, t_stack *b);
 
 #endif
