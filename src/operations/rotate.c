@@ -12,40 +12,38 @@
 
 #include "push_swap.h"
 
-static void    rotate_stack(t_stack *stack)
+static void	rotate_stack(t_stack *stack)
 {
-    t_node *first;
-    t_node *last;
+	t_node	*first;
+	t_node	*last;
 
-    if (!stack || stack_is_empty(stack) || stack->size < 2)
-        return ;
-    first = stack->top;
-    last = stack->bottom;
-
-    stack->top = first->next;
-    stack->top->prev = NULL;
-
-    last->next = first;
-    first->prev = last;
-    first->next = NULL;
-    stack->bottom = first;
+	if (!stack || stack_is_empty(stack) || stack->size < 2)
+		return ;
+	first = stack->top;
+	last = stack->bottom;
+	stack->top = first->next;
+	stack->top->prev = NULL;
+	last->next = first;
+	first->prev = last;
+	first->next = NULL;
+	stack->bottom = first;
 }
 
-void    ra(t_stack *stack_a)
+void	ra(t_stack *stack_a)
 {
-    rotate_stack(stack_a);
-    write(1, "ra\n", 3);
+	rotate_stack(stack_a);
+	write(1, "ra\n", 3);
 }
 
-void    rb(t_stack *stack_b)
+void	rb(t_stack *stack_b)
 {
-    rotate_stack(stack_b);
-    write(1, "rb\n", 3);
+	rotate_stack(stack_b);
+	write(1, "rb\n", 3);
 }
 
-void    rr(t_stack *stack_a, t_stack *stack_b)
+void	rr(t_stack *stack_a, t_stack *stack_b)
 {
-    rotate_stack(stack_a);
-    rotate_stack(stack_b);
-    write(1, "rr\n", 3);
+	rotate_stack(stack_a);
+	rotate_stack(stack_b);
+	write(1, "rr\n", 3);
 }

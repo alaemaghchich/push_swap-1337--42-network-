@@ -12,18 +12,18 @@
 
 #include "push_swap.h"
 
-int check_duplicate(int num, t_stack *stack)
+int	check_duplicate(int num, t_stack *stack)
 {
-    t_node *current;
+	t_node	*current;
 
-    if (!stack || stack_is_empty(stack))
-        return (0);
-    current = stack->top;
-    while (current)
-    {
-        if (current->value == num)
-            return (1);
-        current = current->next;
-    }
-    return (0);
+	if (!stack || stack_is_empty(stack))
+		return (0);
+	current = stack->top;
+	while (current)
+	{
+		if (current->value == num)
+			return (1);
+		current = current->next;
+	}
+	return (0);
 }

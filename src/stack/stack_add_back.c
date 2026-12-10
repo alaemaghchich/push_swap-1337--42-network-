@@ -12,20 +12,20 @@
 
 #include "push_swap.h"
 
-void    stack_add_back(t_stack *stack, t_node *new_node)
+void	stack_add_back(t_stack *stack, t_node *new_node)
 {
-    if (!stack || !new_node)
-        return ;
-    if (stack_is_empty(stack))
-    {
-        stack->top = new_node;
-        stack->bottom = new_node;
-    }
-    else
-    {
-        new_node->prev = stack->bottom;
-        stack->bottom->next = new_node;
-        stack->bottom = new_node;
-    }
-    stack->size++;
+	if (!stack || !new_node)
+		return ;
+	if (stack_is_empty(stack))
+	{
+		stack->top = new_node;
+		stack->bottom = new_node;
+	}
+	else
+	{
+		new_node->prev = stack->bottom;
+		stack->bottom->next = new_node;
+		stack->bottom = new_node;
+	}
+	stack->size++;
 }

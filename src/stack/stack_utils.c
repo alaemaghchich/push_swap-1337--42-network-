@@ -12,18 +12,18 @@
 
 #include "push_swap.h"
 
-int stack_is_sorted(t_stack *stack)
+int	stack_is_sorted(t_stack *stack)
 {
-    t_node *current;
+	t_node	*current;
 
-    if (!stack || stack_is_empty(stack))
-        return (1);
-    current = stack->top;
-    while (current && current->next)
-    {
-        if (current->value > current->next->value)
-            return (0);
-        current = current->next;
-    }
-    return (1);
+	if (!stack || stack_is_empty(stack))
+		return (1);
+	current = stack->top;
+	while (current && current->next)
+	{
+		if (current->value > current->next->value)
+			return (0);
+		current = current->next;
+	}
+	return (1);
 }

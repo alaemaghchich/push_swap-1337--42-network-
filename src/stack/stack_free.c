@@ -12,21 +12,21 @@
 
 #include "push_swap.h"
 
-void    stack_free(t_stack *stack)
+void	stack_free(t_stack *stack)
 {
-    t_node  *current;
-    t_node  *next;
+	t_node	*current;
+	t_node	*next;
 
-    if (!stack)
-        return ;
-    current = stack->top;
-    while (current)
-    {
-        next = current->next;
-        free(current);
-        current = next;
-    }
-    stack->top = NULL;
-    stack->bottom = NULL;
-    stack->size = 0;
+	if (!stack)
+		return ;
+	current = stack->top;
+	while (current)
+	{
+		next = current->next;
+		free(current);
+		current = next;
+	}
+	stack->top = NULL;
+	stack->bottom = NULL;
+	stack->size = 0;
 }
