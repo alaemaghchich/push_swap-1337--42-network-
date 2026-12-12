@@ -6,7 +6,7 @@
 /*   By: mel-jana <mel-jana@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 18:45:04 by mel-jana          #+#    #+#             */
-/*   Updated: 2026/12/12 01:54:47 by mel-jana         ###   ########.fr       */
+/*   Updated: 2026/12/12 17:15:33 by mel-jana         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -71,11 +71,11 @@ int	main(int argc, char **argv)
 	stack_init(&stack_a);
 	if (parse_input(argc - 1, argv + 1, &stack_a, &strategy))
 		return (print_error());
-	print_stack(&stack_a);
+	// print_stack(&stack_a);
 	
 	stack_init(&stack_b);
 	sort_stack(&stack_a, &stack_b, strategy);
-	print_stack(&stack_a);
+	// print_stack(&stack_a);
 	
 	stack_free(&stack_a);
 	stack_free(&stack_b);
