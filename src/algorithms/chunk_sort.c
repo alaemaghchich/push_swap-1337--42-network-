@@ -12,82 +12,59 @@
 
 #include "push_swap.h"
 
-int	get_chunk_size(int size)
+static int	get_chunk_size(int size)
 {
-	int	chunk_size;
+	int	root;
 
-	if (size <= 0)
-		return (0);
-	if (size <= 100)
-		chunk_size = size / 5;
-	else
-		chunk_size = size / 11;
-	if (chunk_size == 0)
-		chunk_size = 1;
-	return (chunk_size);
+	root = 1;
+	while (root + 1 <= size / (root + 1))
+		root++;
+	return (root * 8 / 3);
 }
 
-void	push_chunks(t_stack *a, t_stack *b, int chunk_size)
+static void	push_chunk(t_stack *a, t_stack *b, int lower, int upper)
 {
-	t_node	*current;
-	int		min;
-	int		max;
-	int		count;
+	int	remaining;
+	int	midpoint;
 
-	min = 0;
-	max = chunk_size - 1;
-	while (a->size > 0)
+	remaining = upper - lower;
+	midpoint = lower + remaining / 2;
+	while (remaining > 0)
 	{
-		count = a->size;
-		while (count-- > 0)
+		if (a->top->index >= upper)
+			ra(a);
+		else
 		{
-			current = a->top;
-			if (current->index >= min && current->index <= max)
+			pb(a, b);
+			remaining--;
+			if (b->size > 1 && b->top->index < midpoint)
 			{
-				pb(a, b);
-				if (current->index < min + (chunk_size / 2))
+				if (remaining > 0 && a->top->index >= upper)
+					rr(a, b);
+				else
 					rb(b);
 			}
-			else
-				ra(a);
 		}
-		min += chunk_size;
-		max += chunk_size;
-	}
-}
-
-void	push_back_to_a(t_stack *a, t_stack *b)
-{
-	t_node	*current;
-	int		target;
-	int		position;
-
-	target = b->size - 1;
-	while (b->size > 0)
-	{
-		current = b->top;
-		position = 0;
-		while (current && current->index != target)
-		{
-			current = current->next;
-			position++;
-		}
-		if (position <= b->size / 2)
-			while (position-- > 0)
-				rb(b);
-		else
-			while (position++ < b->size)
-				rrb(b);
-		pa(a, b);
-		target--;
 	}
 }
 
 void	chunk_sort(t_stack *a, t_stack *b)
 {
 	int	chunk_size;
+	int	lower;
+	int	width;
+	int	size;
 
-	chunk_size = get_chunk_size(a->size);
-	push_chunks(a, b, chunk_size);
+	size = a->size;
+	chunk_size = get_chunk_size(size);
+	lower = 0;
+	while (lower < size)
+	{
+		width = size - lower;
+		if (width > chunk_size)
+			width = chunk_size;
+		push_chunk(a, b, lower, lower + width);
+		lower += width;
+	}
 	push_back_to_a(a, b);
 }

@@ -5,8 +5,11 @@ CFLAGS := -Wall -Wextra -Werror
 CPPFLAGS := -I.
 
 SRCS := src/main.c \
-	src/algorithms/indexing.c \
 	src/algorithms/bubble_sort.c \
+	src/algorithms/chunk_recovery.c \
+	src/algorithms/chunk_sort.c \
+	src/algorithms/radix_sort.c \
+	src/algorithms/indexing.c \
 	src/operations/push.c \
 	src/operations/reverse_rotate.c \
 	src/operations/rotate.c \
@@ -14,14 +17,14 @@ SRCS := src/main.c \
 	src/parsing/check_duplicate.c \
 	src/parsing/parse_input.c \
 	src/parsing/parse_number.c \
+	src/parsing/parse_strategy.c \
 	src/stack/stack_add_back.c \
 	src/stack/stack_add_front.c \
 	src/stack/stack_free.c \
 	src/stack/stack_init.c \
 	src/stack/stack_is_empty.c \
 	src/stack/stack_new_node.c \
-	src/stack/stack_utils.c \
-	src/algorithms/chunk_sort.c \
+	src/stack/stack_utils.c
 
 OBJS := $(SRCS:.c=.o)
 
@@ -39,6 +42,7 @@ clean:
 fclean: clean
 	rm -f $(NAME)
 
-re: fclean all
+re: fclean
+	$(MAKE) all
 
 .PHONY: all clean fclean re

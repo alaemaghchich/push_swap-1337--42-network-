@@ -6,38 +6,33 @@
 /*   By: mel-jana <mel-jana@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 14:39:56 by mel-jana          #+#    #+#             */
-/*   Updated: 2026/12/04 15:54:20 by mel-jana         ###   ########.fr       */
+/*   Updated: 2026/12/12 01:49:24 by mel-jana         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
+#include <limits.h>
 
-int	parse_number(char *str, int *value)
+int	parse_number(const char **input, int *value)
 {
-	long	num;
-	int		sign;
+	long	number;
+	int			sign;
 
-	if (!str || !value)
-		return (1);
-	num = 0;
 	sign = 1;
-	if (*str == '-' || *str == '+')
-	{
-		if (*str == '-')
-			sign = -1;
-		str++;
-	}
-	if (!*str)
+	if (**input == '-')
+		sign = -1;
+	if (**input == '-' || **input == '+')
+		(*input)++;
+	if (**input < '0' || **input > '9')
 		return (1);
-	while (*str)
+	number = 0;
+	while (**input >= '0' && **input <= '9')
 	{
-		if (*str < '0' || *str > '9')
+		number = number * 10 + (**input - '0');
+		if (number * sign < -2147483648 || number * sign > 2147483647)
 			return (1);
-		num = num * 10 + (*str - '0');
-		if (num * sign < -2147483648 || num * sign > 2147483647)
-			return (1);
-		str++;
+		(*input)++;
 	}
-	*value = (int)(num * sign);
+	*value = (int)(number * sign);
 	return (0);
 }

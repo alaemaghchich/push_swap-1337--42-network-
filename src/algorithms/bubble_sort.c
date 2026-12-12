@@ -17,9 +17,9 @@ void	bubble_sort(t_stack *stack_a, t_stack *stack_b)
 	int	i;
 	int	size;
 
-	size = stack_a->size;
-	while (size > 1)
+	while (stack_a->size > 2 && !stack_is_sorted(stack_a))
 	{
+		size = stack_a->size;
 		i = 0;
 		while (i < size - 1)
 		{
@@ -29,8 +29,9 @@ void	bubble_sort(t_stack *stack_a, t_stack *stack_b)
 			i++;
 		}
 		pb(stack_a, stack_b);
-		size--;
 	}
+	if (stack_a->size == 2 && stack_a->top->index > stack_a->bottom->index)
+		sa(stack_a);
 	while (stack_b->size > 0)
 		pa(stack_a, stack_b);
 }

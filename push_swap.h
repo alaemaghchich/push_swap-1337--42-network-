@@ -6,14 +6,13 @@
 /*   By: mel-jana <mel-jana@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 18:35:03 by mel-jana          #+#    #+#             */
-/*   Updated: 2026/12/09 13:32:52 by mel-jana         ###   ########.fr       */
+/*   Updated: 2026/12/12 01:36:10 by mel-jana         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef PUSH_SWAP_H
 # define PUSH_SWAP_H
 
-# include <stdio.h>
 # include <stdlib.h>
 # include <unistd.h>
 
@@ -31,6 +30,15 @@ typedef struct s_stack
 	t_node			*bottom;
 	int				size;
 }					t_stack;
+
+typedef enum e_strategy
+{
+	STRATEGY_UNSET,
+	STRATEGY_SIMPLE,
+	STRATEGY_MEDIUM,
+	STRATEGY_COMPLEX,
+	STRATEGY_ADAPTIVE
+}					t_strategy;
 
 void				stack_init(t_stack *stack);
 t_node				*stack_new_node(int value);
@@ -53,15 +61,17 @@ void				rra(t_stack *stack_a);
 void				rrb(t_stack *stack_b);
 void				rrr(t_stack *stack_a, t_stack *stack_b);
 
-int					parse_input(int argc, char **argv, t_stack *stack_a);
+int					parse_input(int count, char **arguments, t_stack *stack,
+						t_strategy *strategy);
+int					parse_strategy(const char **argument, t_strategy *strategy);
+int					is_input_space(char c);
 int					check_duplicate(int num, t_stack *stack);
-int					parse_number(char *str, int *value);
+int					parse_number(const char **input, int *value);
 
-void				assign_indexes(t_stack *stack);
+double				index_and_measure_disorder(t_stack *stack);
 void				bubble_sort(t_stack *stack_a, t_stack *stack_b);
-int					get_chunk_size(int size);
-void				push_chunks(t_stack *a, t_stack *b, int chunk_size);
-void				push_back_to_a(t_stack *a, t_stack *b);
 void				chunk_sort(t_stack *a, t_stack *b);
+void				radix_sort(t_stack *a, t_stack *b);
+void				push_back_to_a(t_stack *a, t_stack *b);
 
 #endif
