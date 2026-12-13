@@ -6,6 +6,7 @@ CFLAGS = -Wall -Wextra -Werror
 LIBFTPRINTF = libftprintf.a
 
 SRCS =	push_swap.c \
+		algos/--adaptive.c \
 		algos/--complex.c \
 		algos/--medium.c \
 		algos/--simple.c \
@@ -19,7 +20,6 @@ SRCS =	push_swap.c \
 		operations/rotate.c \
 		operations/swap.c \
 		parsing/check_duplacate.c \
-		parsing/is_arg_valid.c \
 		parsing/parse_arguments.c \
 		stack/free_stack.c \
 		stack/init.c \
