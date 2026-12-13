@@ -6,7 +6,7 @@
 /*   By: amaghchi <amaghchi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 12:32:22 by amaghchi          #+#    #+#             */
-/*   Updated: 2026/12/12 15:58:37 by amaghchi         ###   ########.fr       */
+/*   Updated: 2026/12/13 11:52:17 by amaghchi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,6 +23,7 @@ static void	r_rotate_stack(t_stack *stack)
 	stack->bottom->next = NULL;
 	last->prev = NULL;
 	last->next = stack->top;
+	stack->top->prev = last;
 	stack->top = last;
 }
 
