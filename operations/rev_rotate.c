@@ -6,7 +6,7 @@
 /*   By: amaghchi <amaghchi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 12:32:22 by amaghchi          #+#    #+#             */
-/*   Updated: 2026/12/07 13:19:08 by amaghchi         ###   ########.fr       */
+/*   Updated: 2026/12/12 15:58:37 by amaghchi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,20 +14,16 @@
 
 static void	r_rotate_stack(t_stack *stack)
 {
-	t_node	*first;
 	t_node	*last;
-	t_node	*beflast;
 
 	if (!stack || !stack->top || stack->size < 2)
 		return ;
-	first = stack->top;
-	beflast = first;
-	while (beflast->next->next)
-		beflast = beflast->next;
-	last = beflast->next;
-	last->next = first;
+	last = stack->bottom;
+	stack->bottom = last->prev;
+	stack->bottom->next = NULL;
+	last->prev = NULL;
+	last->next = stack->top;
 	stack->top = last;
-	beflast->next = NULL;
 }
 
 void	rra(t_stack *stack)
