@@ -6,11 +6,12 @@
 /*   By: amaghchi <amaghchi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 11:08:17 by amaghchi          #+#    #+#             */
-/*   Updated: 2026/12/07 12:39:40 by amaghchi         ###   ########.fr       */
+/*   Updated: 2026/12/12 17:05:43 by amaghchi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
+
 
 static void	pa_pb(t_stack *dst, t_stack *src)
 {
@@ -19,7 +20,7 @@ static void	pa_pb(t_stack *dst, t_stack *src)
 	tmpo = pop_stack(src);
 	if (!tmpo)
 		return ;
-	push(dst, tmpo);
+	push_stack_top(dst, tmpo);
 }
 void pa(t_stack *a, t_stack *b)
 {
