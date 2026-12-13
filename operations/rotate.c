@@ -6,7 +6,7 @@
 /*   By: amaghchi <amaghchi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 12:29:21 by amaghchi          #+#    #+#             */
-/*   Updated: 2026/12/07 12:39:51 by amaghchi         ###   ########.fr       */
+/*   Updated: 2026/12/13 11:51:05 by amaghchi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,12 +20,13 @@ static void	rotate_stack(t_stack *stack)
 	if (!stack || !stack->top || stack->size < 2)
 		return ;
 	first = stack->top;
-	last = first;
-	while (last->next)
-		last = last->next;
+	last = stack->bottom;
 	stack->top = first->next;
+	stack->top->prev = NULL;
 	first->next = NULL;
+	first->prev = last;
 	last->next = first;
+	stack->bottom = first;
 }
 void ra(t_stack *stack)
 {
