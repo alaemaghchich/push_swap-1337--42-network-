@@ -6,7 +6,7 @@
 /*   By: mel-jana <mel-jana@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 18:35:03 by mel-jana          #+#    #+#             */
-/*   Updated: 2026/12/12 01:36:10 by mel-jana         ###   ########.fr       */
+/*   Updated: 2026/12/16 19:18:26 by mel-jana         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,6 +30,12 @@ typedef struct s_stack
 	t_node			*bottom;
 	int				size;
 }					t_stack;
+
+typedef struct s_bench
+{
+	int is_set;
+	
+}					t_bench;
 
 typedef enum e_strategy
 {
@@ -72,6 +78,5 @@ double				index_and_measure_disorder(t_stack *stack);
 void				bubble_sort(t_stack *stack_a, t_stack *stack_b);
 void				chunk_sort(t_stack *a, t_stack *b);
 void				radix_sort(t_stack *a, t_stack *b);
-void				push_back_to_a(t_stack *a, t_stack *b);
 
 #endif

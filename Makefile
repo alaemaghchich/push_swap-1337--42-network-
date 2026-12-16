@@ -6,7 +6,6 @@ CPPFLAGS := -I.
 
 SRCS := src/main.c \
 	src/algorithms/bubble_sort.c \
-	src/algorithms/chunk_recovery.c \
 	src/algorithms/chunk_sort.c \
 	src/algorithms/radix_sort.c \
 	src/algorithms/indexing.c \
