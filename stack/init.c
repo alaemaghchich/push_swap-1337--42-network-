@@ -6,7 +6,7 @@
 /*   By: amaghchi <amaghchi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 18:00:45 by amaghchi          #+#    #+#             */
-/*   Updated: 2026/12/12 17:04:29 by amaghchi         ###   ########.fr       */
+/*   Updated: 2026/12/18 01:49:57 by amaghchi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,9 +14,11 @@
 
 void	stack_init(t_stack *stack)
 {
-	stack->size = 0;
 	stack->top = NULL;
 	stack->bottom = NULL;
+	stack->size = 0;
+	stack->sort_algo = 0;
+	stack->is_bench = 0;
 }
 
 t_node	*new_node(int value)
@@ -27,6 +29,7 @@ t_node	*new_node(int value)
 	if (!new)
 		return (NULL);
 	new->value = value;
+	new->index = 0;
 	new->next = NULL;
 	new->prev = NULL;
 	return (new);
