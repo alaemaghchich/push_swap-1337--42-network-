@@ -6,29 +6,30 @@
 /*   By: amaghchi <amaghchi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 02:41:29 by amaghchi          #+#    #+#             */
-/*   Updated: 2026/12/12 17:03:53 by amaghchi         ###   ########.fr       */
+/*   Updated: 2026/12/13 13:12:56 by amaghchi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
 
-
-void	push_stack_top(t_stack *stack, t_node *new_node)
+int	push_stack_top(t_stack *stack, t_node *new_node)
 {
 	if (!stack || !new_node)
-		return ;
+		return (0);
 	if (!stack->size)
 	{
 		stack->top = new_node;
-		stack->bottom= new_node;
+		stack->bottom = new_node;
 	}
 	else
 	{
 		new_node->next = stack->top;
+		stack->top->prev = new_node;
 		stack->top = new_node;
 		new_node->prev = NULL;
 	}
 	stack->size++;
+	return (1);
 }
 t_node	*pop_stack(t_stack *stack)
 {
@@ -40,6 +41,8 @@ t_node	*pop_stack(t_stack *stack)
 	stack->top = rm->next;
 	if (stack->top)
 		stack->top->prev = NULL;
+	else
+		stack->bottom = NULL;
 	rm->next = NULL;
 	rm->prev = NULL;
 	stack->size--;
