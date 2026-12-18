@@ -3,6 +3,7 @@
 <a href="https://github.com/alaemaghchich/push_swap-1337--42-network-">
     <img width="150" height="150" alt="image" src="https://github.com/user-attachments/assets/f9fac8e4-a846-43f8-b5c9-1d02dfafc693" />
 </a>
+
 ## Description
 
 `push_swap` is a 42 sorting project whose goal is to arrange a list of integers in ascending order on stack A while using two stacks (A and B) and a restricted set of operations. The program prints only the operations used to perform the sort.
