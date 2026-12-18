@@ -3,19 +3,22 @@ NAME = push_swap
 CC = cc
 CFLAGS = -Wall -Wextra -Werror
 
-LIBFTPRINTF = libftprintf.a
-
 SRCS =	push_swap.c \
 		algos/--adaptive.c \
 		algos/--complex.c \
 		algos/--medium.c \
 		algos/--simple.c \
+		algos/--bench.c \
 		algos/check_algo.c \
 		algos/count_disorder.c \
+		algos/index.c \
 		libft_tools/myAtoi.c \
 		libft_tools/split_arg.c \
 		libft_tools/strcmp.c \
+		libft_tools/ft_putstr.c \
+		libft_tools/ft_putnb.c \
 		operations/push.c \
+		operations/operations_init.c \
 		operations/rev_rotate.c \
 		operations/rotate.c \
 		operations/swap.c \
@@ -30,19 +33,17 @@ OBJS = $(SRCS:.c=.o)
 
 all: $(NAME)
 
-$(NAME): $(OBJS) $(LIBFTPRINTF)
-	$(CC) $(CFLAGS) $(OBJS) $(LIBFTPRINTF) -o $(NAME)
+$(NAME): $(OBJS)
+	$(CC) $(CFLAGS) $(OBJS) -o $(NAME)
 
 %.o: %.c
 	$(CC) $(CFLAGS) -c $< -o $@
 
 clean:
 	rm -f $(OBJS)
-	@clear
 
 fclean: clean
 	rm -f $(NAME)
-	@clear
 
 re: fclean all
 
