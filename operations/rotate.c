@@ -6,19 +6,19 @@
 /*   By: amaghchi <amaghchi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 12:29:21 by amaghchi          #+#    #+#             */
-/*   Updated: 2026/12/13 11:51:05 by amaghchi         ###   ########.fr       */
+/*   Updated: 2026/12/16 13:12:50 by amaghchi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
 
-static void	rotate_stack(t_stack *stack)
+static int	rotate_stack(t_stack *stack)
 {
 	t_node	*first;
 	t_node	*last;
 
 	if (!stack || !stack->top || stack->size < 2)
-		return ;
+		return (0);
 	first = stack->top;
 	last = stack->bottom;
 	stack->top = first->next;
@@ -27,20 +27,33 @@ static void	rotate_stack(t_stack *stack)
 	first->prev = last;
 	last->next = first;
 	stack->bottom = first;
+	return (1);
 }
-void ra(t_stack *stack)
+void	ra(t_stack *stack, t_op *op)
 {
-    rotate_stack(stack);
-    ft_printf("%s\n", "ra");
+	if (rotate_stack(stack))
+	{
+		ft_putstr_fd(1, "ra\n");
+		op->ra++;
+	}
 }
-void rb(t_stack *stack)
+void	rb(t_stack *stack, t_op *op)
 {
-    rotate_stack(stack);
-    ft_printf("%s\n", "rb");
+	if (rotate_stack(stack))
+	{
+		ft_putstr_fd(1, "rb\n");
+		op->rb++;
+	}
 }
-void rr(t_stack *a , t_stack *b)
+void	rr(t_stack *a, t_stack *b, t_op *op)
 {
-    rotate_stack(a);
-    rotate_stack(b);
-    ft_printf("%s\n", "rr");
+	int ra;
+	int rb;
+	ra = rotate_stack(a);
+	rb = rotate_stack(b);
+	if (ra || rb)
+	{
+		ft_putstr_fd(1, "rr\n");
+		op->rr++;
+	}
 }
