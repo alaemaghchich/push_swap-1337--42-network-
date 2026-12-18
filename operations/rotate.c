@@ -1,59 +1,56 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   rotate.c                                           :+:      :+:    :+:   */
+/*   rev_rotate.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: amaghchi <amaghchi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/07 12:29:21 by amaghchi          #+#    #+#             */
-/*   Updated: 2026/12/16 13:12:50 by amaghchi         ###   ########.fr       */
+/*   Created: 2026/12/07 12:32:22 by amaghchi          #+#    #+#             */
+/*   Updated: 2026/12/16 13:12:40 by amaghchi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
 
-static int	rotate_stack(t_stack *stack)
+static int	r_rotate_stack(t_stack *stack)
 {
-	t_node	*first;
 	t_node	*last;
 
 	if (!stack || !stack->top || stack->size < 2)
-		return (0);
-	first = stack->top;
+		return 0;
 	last = stack->bottom;
-	stack->top = first->next;
-	stack->top->prev = NULL;
-	first->next = NULL;
-	first->prev = last;
-	last->next = first;
-	stack->bottom = first;
+	stack->bottom = last->prev;
+	stack->bottom->next = NULL;
+	last->prev = NULL;
+	last->next = stack->top;
+	stack->top->prev = last;
+	stack->top = last;
 	return (1);
 }
-void	ra(t_stack *stack, t_op *op)
+
+void	rra(t_stack *stack, t_op *op)
 {
-	if (rotate_stack(stack))
+	if (r_rotate_stack(stack))
 	{
-		ft_putstr_fd(1, "ra\n");
-		op->ra++;
+		ft_putstr_fd(1, "rra\n");
+		op->rra++;
 	}
 }
-void	rb(t_stack *stack, t_op *op)
+void	rrb(t_stack *stack, t_op *op)
 {
-	if (rotate_stack(stack))
+	if (r_rotate_stack(stack))
 	{
-		ft_putstr_fd(1, "rb\n");
-		op->rb++;
+		ft_putstr_fd(1, "rrb\n");
+		op->rrb++;
 	}
 }
-void	rr(t_stack *a, t_stack *b, t_op *op)
+void	rrr(t_stack *a, t_stack *b, t_op *op)
 {
-	int ra;
-	int rb;
-	ra = rotate_stack(a);
-	rb = rotate_stack(b);
-	if (ra || rb)
+	int rra = r_rotate_stack(a);
+	int rrb = r_rotate_stack(b);
+	if (rra || rrb)
 	{
-		ft_putstr_fd(1, "rr\n");
-		op->rr++;
+		ft_putstr_fd(1, "rrr\n");
+		op->rrr++;
 	}
 }
