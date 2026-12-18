@@ -6,7 +6,7 @@
 /*   By: amaghchi <amaghchi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 10:53:58 by amaghchi          #+#    #+#             */
-/*   Updated: 2026/12/13 12:28:00 by amaghchi         ###   ########.fr       */
+/*   Updated: 2026/12/18 05:07:14 by amaghchi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,11 +22,11 @@
 # endif
 
 # ifndef SIMPLE
-#  define SIMPLE bubble_sort
+#  define SIMPLE selection_sort
 # endif
 
 # ifndef MEDIUM
-#  define MEDIUM chunk_sort
+#  define MEDIUM block_sort
 # endif
 
 # ifndef COMPLEX
@@ -53,33 +53,53 @@ typedef struct s_stack
 	t_node			*top;
 	t_node			*bottom;
 	int				size;
+	int				sort_algo;
+	int				is_bench;
 }					t_stack;
-
-
+typedef struct s_op
+{
+	size_t			sa;
+	size_t			sb;
+	size_t			ss;
+	size_t			pa;
+	size_t			pb;
+	size_t			ra;
+	size_t			rb;
+	size_t			rr;
+	size_t			rra;
+	size_t			rrb;
+	size_t			rrr;
+}					t_op;
+typedef struct s_block
+{
+	int				start;
+	int				end;
+}					t_block;
 // libft tools
-int					myAtoi(char *s, int *value);
+int					my_atoi(char *s, int *value);
 char				**ft_split(char *s, char c);
 int					ft_strcmp(char *s1, char *s2);
-void				freedom(char **split, size_t i);
 size_t				ft_strlen(char *str);
+void				ft_putstr_fd(int fd, char *str);
+void				ft_putnbr(int nb);
 
 // operations
-void				pa(t_stack *a, t_stack *b);
-void				pb(t_stack *b, t_stack *a);
-void				sa(t_stack *stack);
-void				sb(t_stack *stack);
-void				ss(t_stack *a, t_stack *b);
-void				ra(t_stack *stack);
-void				rb(t_stack *stack);
-void				rr(t_stack *a, t_stack *b);
-void				rra(t_stack *stack);
-void				rrb(t_stack *stack);
-void				rrr(t_stack *a, t_stack *b);
+void				operations_init(t_op *op);
+void				pa(t_stack *a, t_stack *b, t_op *op);
+void				pb(t_stack *b, t_stack *a, t_op *op);
+void				sa(t_stack *stack, t_op *op);
+void				sb(t_stack *stack, t_op *op);
+void				ss(t_stack *a, t_stack *b, t_op *op);
+void				ra(t_stack *stack, t_op *op);
+void				rb(t_stack *stack, t_op *op);
+void				rr(t_stack *a, t_stack *b, t_op *op);
+void				rra(t_stack *stack, t_op *op);
+void				rrb(t_stack *stack, t_op *op);
+void				rrr(t_stack *a, t_stack *b, t_op *op);
 
 // parsing
 int					check_duplecate(t_stack *stack, int nb);
-int					is_arg_valid(char *str);
-int					pars_nbr(int ac, char **av, t_stack *stack, int *algo);
+int					pars_nbr(int ac, char **av, t_stack *stack);
 
 // stack
 void				free_stack(t_stack *stack);
@@ -87,17 +107,18 @@ t_node				*new_node(int value);
 void				stack_init(t_stack *stack);
 t_node				*pop_stack(t_stack *stack);
 void				push_stack_bottom_init(t_stack *stack, t_node *new_node);
-void				push_stack_top(t_stack *stack, t_node *new_node);
+int					push_stack_top(t_stack *stack, t_node *new_node);
+int					count_ops(t_op *op);
 // algos
 double				count_disorder(t_stack *stack);
-int					is_force(int i, char **split, int *algo);
+int					is_force(char *split, t_stack *stack);
+void				auto_algo(double disorder, t_stack *a, t_stack *b,
+						t_op *op);
+void				assign_index(t_stack *stack);
+void				bench_flag(t_stack *a, t_op *op, double disorder);
 
-int					ft_printf(char *c, ...);
-// int					check_algo(int i, char **av);
-// void				selection_sort(t_stack *stack);
-// void				stack_init(t_stack *stack);
 
-void chunk_sort(t_stack *a, t_stack *b);
-void radix_sort(t_stack *a, t_stack *b);
-void bubble_sort(t_stack *a, t_stack *b);
+void				block_sort(t_stack *a, t_stack *b, t_op *op);
+void				radix_sort(t_stack *a, t_stack *b, t_op *op);
+void				selection_sort(t_stack *a, t_stack *b, t_op *op);
 #endif
