@@ -1,7 +1,7 @@
 *This project has been created as part of the 42 curriculum by amaghchi, mel-jana.*
 # PUSH_SWAP
 <a href="https://github.com/alaemaghchich/push_swap-1337--42-network-">
-    <img width="2048" height="2048" alt="image" src="https://github.com/user-attachments/assets/f9fac8e4-a846-43f8-b5c9-1d02dfafc693" />
+    <img width="150" height="150" alt="image" src="https://github.com/user-attachments/assets/f9fac8e4-a846-43f8-b5c9-1d02dfafc693" />
 </a>
 ## Description
 
