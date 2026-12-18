@@ -25,4 +25,5 @@ void	free_stack(t_stack *stack)
 		free(tmpo);
 	}
 	stack->size = 0;
+	stack->bottom = NULL;
 }
