@@ -6,19 +6,19 @@
 /*   By: amaghchi <amaghchi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 12:25:46 by amaghchi          #+#    #+#             */
-/*   Updated: 2026/12/13 12:06:04 by amaghchi         ###   ########.fr       */
+/*   Updated: 2026/12/16 13:13:37 by amaghchi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
 
-static void	stack_swap(t_stack *stack)
+static int	stack_swap(t_stack *stack)
 {
 	t_node	*first;
 	t_node	*second;
 
 	if (!stack || stack->size < 2 || !stack->top)
-		return ;
+		return (0);
 	first = stack->top;
 	second = first->next;
 	first->next = second->next;
@@ -30,24 +30,34 @@ static void	stack_swap(t_stack *stack)
 	second->next = first;
 	second->prev = NULL;
 	stack->top = second;
+	return (1);
 }
-void	sa(t_stack *stack)
+void	sa(t_stack *stack, t_op *op)
 {
-	if (stack->size > 1)
+	if (stack_swap(stack))
 	{
-		stack_swap(stack);
-		ft_printf("%s\n", "sa");
+		ft_putstr_fd(1, "sa\n");
+		op->sa++;
 	}
 }
-void	sb(t_stack *stack)
+void	sb(t_stack *stack, t_op *op)
 {
-	stack_swap(stack);
-	ft_printf("%s\n", "sb");
+	if (stack_swap(stack))
+	{
+		ft_putstr_fd(1, "sb\n");
+		op->sb++;
+	}
 }
-void	ss(t_stack *a, t_stack *b)
+void	ss(t_stack *a, t_stack *b, t_op *op)
 {
+	int sa;
+	int sb;
 
-	stack_swap(a);
-	stack_swap(b);
-	ft_printf("%s\n", "ss");
+	sa = stack_swap(a);
+	sb = stack_swap(b);
+	if (sa || sb)
+	{	
+		ft_putstr_fd(1, "ss\n");
+		op->ss++;
+	}
 }
