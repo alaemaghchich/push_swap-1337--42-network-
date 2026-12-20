@@ -9,7 +9,7 @@ The project accepts integers as separate arguments or as a single quoted argumen
 This implementation also measures the initial disorder of the input and can automatically choose one of three sorting strategies:
 
 - **Simple**: selection sort
-- **Medium**: block/chunk sort
+- **Medium**: chunk sort
 - **Complex**: binary radix sort
 
 ## Instructions
@@ -90,8 +90,72 @@ The disorder metric is calculated as the number of inverted pairs divided by the
 The result is between `0.0` (sorted) and `1.0` (usually reversed). The adaptive strategy uses it as follows:
 
 - Disorder below `0.2`: selection sort
-- Disorder from `0.2` to below `0.5`: block sort
+- Disorder from `0.2` to below `0.5`: chunk sort
 - Disorder from `0.5` upward: radix sort
+
+## Project Split
+
+This project is shared between **amaghchi** and **mel-jana**.
+
+### amaghchi
+
+Main responsibility: program flow, parsing, stack setup, basic utilities, and
+half of the algorithms.
+
+Files:
+
+- `push_swap.c`
+- `push_swap.h`
+- `parsing/parse_arguments.c`
+- `parsing/check_duplacate.c`
+- `stack/init.c`
+- `stack/stacks_utils.c`
+- `stack/free_stack.c`
+- `libft_tools/myAtoi.c`
+- `libft_tools/split_arg.c`
+- `libft_tools/strcmp.c`
+- `algos/count_disorder.c`
+- `algos/index.c`
+- `algos/--adaptive.c`
+- `algos/--simple.c`
+
+Tasks:
+
+- Implement the main program flow and small-input handling.
+- Validate arguments, quoted input, duplicates, and integer limits.
+- Implement stack initialization, node management, and stack cleanup.
+- Implement integer conversion and string-splitting utilities.
+- Calculate disorder, assign normalized indexes, and implement adaptive
+  selection and selection sort.
+
+### mel-jana
+
+Main responsibility: operations, advanced algorithms, benchmark reporting,
+and build/documentation integration.
+
+Files:
+
+- `operations/operations_init.c`
+- `operations/push.c`
+- `operations/swap.c`
+- `operations/rotate.c`
+- `operations/rev_rotate.c`
+- `libft_tools/ft_putstr.c`
+- `libft_tools/ft_putnb.c`
+- `algos/check_algo.c`
+- `algos/--medium.c`
+- `algos/--complex.c`
+- `algos/--bench.c`
+- `Makefile`
+- `README.md`
+
+Tasks:
+
+- Implement all stack operations and operation counters.
+- Implement forced algorithm flags and chunk/radix sorting.
+- Implement benchmark statistics and operation breakdown.
+- Update Makefile sources and project documentation.
+- Test medium, complex, and benchmark cases.
 
 ## Algorithm Explanation and Justification
 
@@ -103,21 +167,21 @@ Selection sort assigns no chunking or positional optimization to the data. At ea
 - A new minimum is selected for each remaining element.
 - Overall complexity is `O(n²)`.
 
-### Block Sort: Medium Strategy
+### Chunk Sort: Medium Strategy
 
-The block strategy normalizes every value to a zero-based index, so the values can be grouped into chunks. The chunk size is approximately the square root of the stack size. The algorithm scans stack A and pushes values in the current block range to stack B, using rotations to leave the other values in place. It then repeatedly brings the largest remaining indexed value to the top of stack B and pushes it to stack A.
+The chunk strategy normalizes every value to a zero-based index, so the values can be grouped into chunks. The algorithm scans stack A and pushes values in the current chunk range to stack B, using rotations to leave the other values in place. It then repeatedly brings the largest remaining indexed value to the top of stack B and pushes it to stack A.
 
 This uses more operations than a highly optimized approach for every input, but it is more scalable than repeatedly finding the minimum and is appropriate for moderately disordered inputs.
 
-- The block size is approximately `√n`.
-- There are approximately `√n` blocks.
+- The chunk size is based on the input size (about `n/5` for up to 100 values and `n/11` for larger inputs).
+- The number of chunks depends on the input size and the chosen chunk size.
 - The expected complexity is `O(n√n)`.
 
 ### Radix Sort: Complex Strategy
 
 The complex strategy normalizes stack A values to indices before sorting. It then performs a least-significant-bit radix sort: for each bit, values with a `0` bit are pushed to stack B and values with a `1` bit are rotated in stack A. Stack B is then emptied back into stack A. Repeating for every required binary position partitions the values according to their index.
 
-Because the values are normalized and unique, this produces the stable ranking needed for the radix passes. It scales better than both the selection and block strategies as input size grows.
+Because the values are normalized and unique, this produces the stable ranking needed for the radix passes. It scales better than both the selection and chunk strategies as input size grows.
 
 - The number of passes is the number of bits needed to represent `n - 1`, or `O(log n)`.
 - Each pass processes all `n` elements.

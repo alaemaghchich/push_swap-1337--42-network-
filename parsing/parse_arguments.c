@@ -6,13 +6,13 @@
 /*   By: amaghchi <amaghchi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 10:40:23 by amaghchi          #+#    #+#             */
-/*   Updated: 2026/12/20 15:46:46 by amaghchi         ###   ########.fr       */
+/*   Updated: 2026/12/20 18:25:13 by amaghchi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
 
-void	ft_free(char **split)
+static void	ft_free(char **split)
 {
 	size_t	i;
 
