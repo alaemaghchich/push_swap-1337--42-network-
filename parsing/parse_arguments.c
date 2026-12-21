@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parse_arguments.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: amaghchi <amaghchi@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: mel-jana <mel-jana@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 10:40:23 by amaghchi          #+#    #+#             */
-/*   Updated: 2026/12/20 18:25:13 by amaghchi         ###   ########.fr       */
+/*   Updated: 2026/12/21 19:58:15 by mel-jana         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,7 +64,7 @@ static int	iterrite_inside_arg(t_stack *stack, char **split, size_t *f,
 			return (free_all(stack, split));
 		if (what == 1)
 			continue ;
-		if (!my_atoi(split[j], &nb) || !check_duplecate(stack, nb))
+		if (!my_atoi(split[j], &nb) || !check_duplicate(stack, nb))
 			return (free_all(stack, split));
 		new = new_node(nb);
 		if (!new)

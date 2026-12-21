@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: amaghchi <amaghchi@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: mel-jana <mel-jana@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 10:53:58 by amaghchi          #+#    #+#             */
-/*   Updated: 2026/12/20 18:16:21 by amaghchi         ###   ########.fr       */
+/*   Updated: 2026/12/21 19:58:08 by mel-jana         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -94,7 +94,7 @@ void				rrb(t_stack *stack, t_op *op);
 void				rrr(t_stack *a, t_stack *b, t_op *op);
 
 // parsing
-int					check_duplecate(t_stack *stack, int nb);
+int					check_duplicate(t_stack *stack, int nb);
 int					pars_nbr(int ac, char **av, t_stack *stack);
 // stack
 void				free_stack(t_stack *stack);
