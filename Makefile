@@ -22,7 +22,7 @@ SRCS =	push_swap.c \
 		operations/rev_rotate.c \
 		operations/rotate.c \
 		operations/swap.c \
-		parsing/check_duplacate.c \
+		parsing/check_duplicate.c \
 		parsing/parse_arguments.c \
 		stack/free_stack.c \
 		stack/init.c \
