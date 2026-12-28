@@ -6,7 +6,7 @@
 /*   By: amaghchi <amaghchi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 10:48:49 by amaghchi          #+#    #+#             */
-/*   Updated: 2026/12/20 17:52:49 by amaghchi         ###   ########.fr       */
+/*   Updated: 2026/12/28 10:37:25 by amaghchi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,12 +46,12 @@ static void	move_to_top(t_stack *stack, t_op *op)
 	if (pos <= (stack->size / 2))
 	{
 		while (pos-- > 0)
-			ra(stack, op);
+			ra(stack, op, 1);
 	}
 	else
 	{
 		while (pos++ < stack->size)
-			rra(stack, op);
+			rra(stack, op, 1);
 	}
 }
 
@@ -60,8 +60,8 @@ void	selection_sort(t_stack *a, t_stack *b, t_op *op)
 	while (a->size > 1)
 	{
 		move_to_top(a, op);
-		pb(b, a, op);
+		pb(b, a, op, 1);
 	}
 	while (b->size > 0)
-		pa(a, b, op);
+		pa(a, b, op, 1);
 }

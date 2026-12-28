@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mel-jana <mel-jana@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: amaghchi <amaghchi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 10:53:58 by amaghchi          #+#    #+#             */
-/*   Updated: 2026/12/21 19:58:08 by mel-jana         ###   ########.fr       */
+/*   Updated: 2026/12/28 10:33:58 by amaghchi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -76,26 +76,28 @@ typedef struct s_op
 int					my_atoi(char *s, int *value);
 char				**ft_split(char *s, char c);
 int					ft_strcmp(char *s1, char *s2);
+size_t				ft_strlen(char *str);
 void				ft_putstr_fd(int fd, char *str);
 void				ft_putnbr(size_t nb);
 
 // operations
 void				operations_init(t_op *op);
-void				pa(t_stack *a, t_stack *b, t_op *op);
-void				pb(t_stack *b, t_stack *a, t_op *op);
-void				sa(t_stack *stack, t_op *op);
-void				sb(t_stack *stack, t_op *op);
-void				ss(t_stack *a, t_stack *b, t_op *op);
-void				ra(t_stack *stack, t_op *op);
-void				rb(t_stack *stack, t_op *op);
-void				rr(t_stack *a, t_stack *b, t_op *op);
-void				rra(t_stack *stack, t_op *op);
-void				rrb(t_stack *stack, t_op *op);
-void				rrr(t_stack *a, t_stack *b, t_op *op);
+void				pa(t_stack *a, t_stack *b, t_op *op, int is_printable);
+void				pb(t_stack *b, t_stack *a, t_op *op, int is_printable);
+void				sa(t_stack *stack, t_op *op, int is_printable);
+void				sb(t_stack *stack, t_op *op, int is_printable);
+void				ss(t_stack *a, t_stack *b, t_op *op, int is_printable);
+void				ra(t_stack *stack, t_op *op, int is_printable);
+void				rb(t_stack *stack, t_op *op, int is_printable);
+void				rr(t_stack *a, t_stack *b, t_op *op, int is_printable);
+void				rra(t_stack *stack, t_op *op, int is_printable);
+void				rrb(t_stack *stack, t_op *op, int is_printable);
+void				rrr(t_stack *a, t_stack *b, t_op *op, int is_printable);
 
 // parsing
-int					check_duplicate(t_stack *stack, int nb);
+int					check_duplecate(t_stack *stack, int nb);
 int					pars_nbr(int ac, char **av, t_stack *stack);
+
 // stack
 void				free_stack(t_stack *stack);
 t_node				*new_node(int value);
@@ -103,6 +105,7 @@ void				stack_init(t_stack *stack);
 t_node				*pop_stack(t_stack *stack);
 void				push_stack_bottom_init(t_stack *stack, t_node *new_node);
 int					push_stack_top(t_stack *stack, t_node *new_node);
+int					count_ops(t_op *op);
 // algos
 double				count_disorder(t_stack *stack);
 int					is_force(char *split, t_stack *stack);
@@ -110,6 +113,7 @@ void				auto_algo(double disorder, t_stack *a, t_stack *b,
 						t_op *op);
 void				assign_index(t_stack *stack);
 void				bench_flag(t_stack *a, t_op *op, double disorder);
+
 void				chunk_sort(t_stack *a, t_stack *b, t_op *op);
 void				radix_sort(t_stack *a, t_stack *b, t_op *op);
 void				selection_sort(t_stack *a, t_stack *b, t_op *op);
