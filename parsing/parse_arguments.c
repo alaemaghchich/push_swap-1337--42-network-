@@ -3,16 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   parse_arguments.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mel-jana <mel-jana@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: amaghchi <amaghchi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 10:40:23 by amaghchi          #+#    #+#             */
-/*   Updated: 2026/12/21 19:58:15 by mel-jana         ###   ########.fr       */
+/*   Updated: 2026/12/30 04:31:47 by amaghchi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
 
-static void	ft_free(char **split)
+void	ft_free(char **split)
 {
 	size_t	i;
 
@@ -48,8 +48,7 @@ static int	what_happend_if_is_any_flag(t_stack *stack, char *arg, int *is_flag,
 	return (0);
 }
 
-static int	iterrite_inside_arg(t_stack *stack, char **split, size_t *f,
-		int *is_flag)
+static int	iterrite_inside_arg(t_stack *stack, char **split, int *is_flag)
 {
 	size_t	j;
 	t_node	*new;
@@ -64,7 +63,7 @@ static int	iterrite_inside_arg(t_stack *stack, char **split, size_t *f,
 			return (free_all(stack, split));
 		if (what == 1)
 			continue ;
-		if (!my_atoi(split[j], &nb) || !check_duplicate(stack, nb))
+		if (!my_atoi(split[j], &nb) || !check_duplecate(stack, nb))
 			return (free_all(stack, split));
 		new = new_node(nb);
 		if (!new)
@@ -72,14 +71,12 @@ static int	iterrite_inside_arg(t_stack *stack, char **split, size_t *f,
 		push_stack_bottom_init(stack, new);
 		j++;
 	}
-	*f = j;
 	return (1);
 }
 
 int	pars_nbr(int ac, char **av, t_stack *stack)
 {
 	char	**split;
-	size_t	j;
 	int		i;
 	int		is_flag;
 
@@ -95,7 +92,7 @@ int	pars_nbr(int ac, char **av, t_stack *stack)
 			free_stack(stack);
 			return (0);
 		}
-		if (!iterrite_inside_arg(stack, split, &j, &is_flag))
+		if (!iterrite_inside_arg(stack, split, &is_flag))
 			return (0);
 		ft_free(split);
 	}
