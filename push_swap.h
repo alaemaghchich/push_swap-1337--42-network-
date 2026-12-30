@@ -6,7 +6,7 @@
 /*   By: amaghchi <amaghchi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 10:53:58 by amaghchi          #+#    #+#             */
-/*   Updated: 2026/12/28 10:33:58 by amaghchi         ###   ########.fr       */
+/*   Updated: 2026/12/30 14:47:09 by amaghchi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -82,20 +82,20 @@ void				ft_putnbr(size_t nb);
 
 // operations
 void				operations_init(t_op *op);
-void				pa(t_stack *a, t_stack *b, t_op *op, int is_printable);
-void				pb(t_stack *b, t_stack *a, t_op *op, int is_printable);
-void				sa(t_stack *stack, t_op *op, int is_printable);
-void				sb(t_stack *stack, t_op *op, int is_printable);
-void				ss(t_stack *a, t_stack *b, t_op *op, int is_printable);
-void				ra(t_stack *stack, t_op *op, int is_printable);
-void				rb(t_stack *stack, t_op *op, int is_printable);
-void				rr(t_stack *a, t_stack *b, t_op *op, int is_printable);
-void				rra(t_stack *stack, t_op *op, int is_printable);
-void				rrb(t_stack *stack, t_op *op, int is_printable);
-void				rrr(t_stack *a, t_stack *b, t_op *op, int is_printable);
+void				pa(t_stack *a, t_stack *b, t_op *op);
+void				pb(t_stack *b, t_stack *a, t_op *op);
+void				sa(t_stack *stack, t_op *op);
+void				sb(t_stack *stack, t_op *op);
+void				ss(t_stack *a, t_stack *b, t_op *op);
+void				ra(t_stack *stack, t_op *op);
+void				rb(t_stack *stack, t_op *op);
+void				rr(t_stack *a, t_stack *b, t_op *op);
+void				rra(t_stack *stack, t_op *op);
+void				rrb(t_stack *stack, t_op *op);
+void				rrr(t_stack *a, t_stack *b, t_op *op);
 
 // parsing
-int					check_duplecate(t_stack *stack, int nb);
+int					check_duplicate(t_stack *stack, int nb);
 int					pars_nbr(int ac, char **av, t_stack *stack);
 
 // stack

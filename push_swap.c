@@ -6,7 +6,7 @@
 /*   By: amaghchi <amaghchi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 20:11:27 by amaghchi          #+#    #+#             */
-/*   Updated: 2026/12/28 10:33:33 by amaghchi         ###   ########.fr       */
+/*   Updated: 2026/12/30 14:50:25 by amaghchi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,25 +16,21 @@ static void	three_nbr(t_stack *a, t_op *op)
 {
 	if (a->top->index == 2 && a->bottom->index == 0)
 	{
-		sa(a, op, 1);
-		rra(a, op, 1);
+		sa(a, op);
+		rra(a, op);
 	}
 	else if (a->top->index < a->top->next->index && a->bottom->index == 0)//2 3 1
-		rra(a, op, 1);
+		rra(a, op);
 	else if (!a->top->index && a->disorder)
 	{
-		rra(a, op, 1);
-		sa(a, op, 1);
+		rra(a, op);
+		sa(a, op);
 	}
 	else if (a->bottom->index > a->top->index && a->top->next->index == 0)
-		sa(a, op, 1);
+		sa(a, op);
 	else
-		ra(a, op, 1);
+		ra(a, op);
 }
-//3 1 2
-//3 2 1
-//1 3 2
-//2 1 3
 
 static void	push_swap(double disorder, t_stack *a, t_stack *b, t_op *op)
 {
@@ -67,7 +63,7 @@ int	main(int ac, char **av)
 	}
 	stack_a.disorder = count_disorder(&stack_a);
 	if (stack_a.disorder && stack_a.size == 2)
-		sa(&stack_a, &op, 1);
+		sa(&stack_a, &op);
 	else if (stack_a.disorder)
 		push_swap(stack_a.disorder, &stack_a, &stack_b, &op);
 	if (stack_a.is_bench == 1)

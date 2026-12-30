@@ -6,7 +6,7 @@
 /*   By: amaghchi <amaghchi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 12:29:21 by amaghchi          #+#    #+#             */
-/*   Updated: 2026/12/28 10:35:55 by amaghchi         ###   ########.fr       */
+/*   Updated: 2026/12/30 14:52:03 by amaghchi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,27 +30,25 @@ static int	rotate_stack(t_stack *stack)
 	return (1);
 }
 
-void	ra(t_stack *stack, t_op *op, int is_printable)
+void	ra(t_stack *stack, t_op *op)
 {
 	if (rotate_stack(stack))
 	{
-		if (is_printable)
-			ft_putstr_fd(1, "ra\n");
+		ft_putstr_fd(1, "ra\n");
 		op->ra++;
 	}
 }
 
-void	rb(t_stack *stack, t_op *op, int is_printable)
+void	rb(t_stack *stack, t_op *op)
 {
 	if (rotate_stack(stack))
 	{
-		if (is_printable)
-			ft_putstr_fd(1, "rb\n");
+		ft_putstr_fd(1, "rb\n");
 		op->rb++;
 	}
 }
 
-void	rr(t_stack *a, t_stack *b, t_op *op, int is_printable)
+void	rr(t_stack *a, t_stack *b, t_op *op)
 {
 	int	ra;
 	int	rb;
@@ -59,8 +57,7 @@ void	rr(t_stack *a, t_stack *b, t_op *op, int is_printable)
 	rb = rotate_stack(b);
 	if ((ra || rb))
 	{
-		if (is_printable)
-			ft_putstr_fd(1, "rr\n");
+		ft_putstr_fd(1, "rr\n");
 		op->rr++;
 	}
 }

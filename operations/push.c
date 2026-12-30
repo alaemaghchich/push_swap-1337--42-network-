@@ -6,7 +6,7 @@
 /*   By: amaghchi <amaghchi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 11:08:17 by amaghchi          #+#    #+#             */
-/*   Updated: 2026/12/28 10:36:11 by amaghchi         ###   ########.fr       */
+/*   Updated: 2026/12/30 14:51:03 by amaghchi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,22 +24,20 @@ static int	pa_pb(t_stack *dst, t_stack *src)
 	return (1);
 }
 
-void	pa(t_stack *a, t_stack *b, t_op *op, int is_printable)
+void	pa(t_stack *a, t_stack *b, t_op *op)
 {
 	if (pa_pb(a, b))
 	{
-		if (is_printable)
-			ft_putstr_fd(1, "pa\n");
+		ft_putstr_fd(1, "pa\n");
 		op->pa++;
 	}
 }
 
-void	pb(t_stack *b, t_stack *a, t_op *op, int is_printable)
+void	pb(t_stack *b, t_stack *a, t_op *op)
 {
 	if (pa_pb(b, a))
 	{
-		if (is_printable)
-			ft_putstr_fd(1, "pb\n");
+		ft_putstr_fd(1, "pb\n");
 		op->pb++;
 	}
 }

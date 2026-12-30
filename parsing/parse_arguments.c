@@ -63,7 +63,7 @@ static int	iterrite_inside_arg(t_stack *stack, char **split, int *is_flag)
 			return (free_all(stack, split));
 		if (what == 1)
 			continue ;
-		if (!my_atoi(split[j], &nb) || !check_duplecate(stack, nb))
+		if (!my_atoi(split[j], &nb) || !check_duplicate(stack, nb))
 			return (free_all(stack, split));
 		new = new_node(nb);
 		if (!new)
