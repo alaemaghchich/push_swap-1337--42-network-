@@ -6,7 +6,7 @@
 /*   By: amaghchi <amaghchi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 20:11:27 by amaghchi          #+#    #+#             */
-/*   Updated: 2026/12/30 14:50:25 by amaghchi         ###   ########.fr       */
+/*   Updated: 2026/12/30 15:11:31 by amaghchi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,7 @@ static void	three_nbr(t_stack *a, t_op *op)
 		sa(a, op);
 		rra(a, op);
 	}
-	else if (a->top->index < a->top->next->index && a->bottom->index == 0)//2 3 1
+	else if (a->top->index < a->top->next->index && a->bottom->index == 0)
 		rra(a, op);
 	else if (!a->top->index && a->disorder)
 	{

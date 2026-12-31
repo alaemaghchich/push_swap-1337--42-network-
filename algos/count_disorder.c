@@ -6,7 +6,7 @@
 /*   By: amaghchi <amaghchi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 11:18:15 by amaghchi          #+#    #+#             */
-/*   Updated: 2026/12/19 17:29:45 by amaghchi         ###   ########.fr       */
+/*   Updated: 2026/12/30 15:30:27 by amaghchi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,4 +38,3 @@ double	count_disorder(t_stack *stack)
 	}
 	return ((double)mistake / (double)total_pairs);
 }
-//2 5 1 8 4
