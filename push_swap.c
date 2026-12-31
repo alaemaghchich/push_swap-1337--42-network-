@@ -6,7 +6,7 @@
 /*   By: amaghchi <amaghchi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 20:11:27 by amaghchi          #+#    #+#             */
-/*   Updated: 2026/12/30 15:11:31 by amaghchi         ###   ########.fr       */
+/*   Updated: 2026/12/31 12:31:50 by amaghchi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,9 +35,9 @@ static void	three_nbr(t_stack *a, t_op *op)
 static void	push_swap(double disorder, t_stack *a, t_stack *b, t_op *op)
 {
 	assign_index(a);
-	if (disorder != 0 && a->size == 3)
+	if (disorder != 0 && a->size == 3 && a->sort_algo == 0)
 		three_nbr(a, op);
-	else if (a->sort_algo == 1 || (disorder != 0 && a->size <= 5))
+	else if (a->sort_algo == 1 ||  (a->size <= 5 && a->sort_algo == 0))
 		SIMPLE(a, b, op);
 	else if (a->sort_algo == 2)
 		MEDIUM(a, b, op);
