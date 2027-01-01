@@ -6,7 +6,7 @@
 /*   By: amaghchi <amaghchi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 10:53:58 by amaghchi          #+#    #+#             */
-/*   Updated: 2026/12/30 14:47:09 by amaghchi         ###   ########.fr       */
+/*   Updated: 2027/01/01 08:07:32 by amaghchi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,8 +37,11 @@
 #  define CMP ft_strcmp
 # endif
 
+
 # include <stdlib.h>
 # include <unistd.h>
+
+typedef unsigned int t_ui;
 
 typedef struct s_node
 {
@@ -52,24 +55,24 @@ typedef struct s_stack
 {
 	t_node			*top;
 	t_node			*bottom;
-	int				size;
+	t_ui				size;
 	int				sort_algo;
 	int				is_bench;
 	double			disorder;
 }					t_stack;
 typedef struct s_op
 {
-	size_t			sa;
-	size_t			sb;
-	size_t			ss;
-	size_t			pa;
-	size_t			pb;
-	size_t			ra;
-	size_t			rb;
-	size_t			rr;
-	size_t			rra;
-	size_t			rrb;
-	size_t			rrr;
+	t_ui			sa;
+	t_ui			sb;
+	t_ui			ss;
+	t_ui			pa;
+	t_ui			pb;
+	t_ui			ra;
+	t_ui			rb;
+	t_ui			rr;
+	t_ui			rra;
+	t_ui			rrb;
+	t_ui			rrr;
 }					t_op;
 
 // libft tools

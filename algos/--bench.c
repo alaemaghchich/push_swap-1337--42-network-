@@ -6,15 +6,15 @@
 /*   By: amaghchi <amaghchi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 14:30:37 by amaghchi          #+#    #+#             */
-/*   Updated: 2026/12/20 15:35:04 by amaghchi         ###   ########.fr       */
+/*   Updated: 2027/01/01 08:54:41 by amaghchi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
 
-static void	any_complexty(double disorder)
+static void	any_complexty(double disorder, t_ui size)
 {
-	if (disorder < 0.2)
+	if (disorder < 0.2 || (size == 4 || size == 5))
 		ft_putstr_fd(2, "O(n²)\n");
 	else if (disorder >= 0.2 && disorder < 0.5)
 		ft_putstr_fd(2, "O(n√n)\n");
@@ -43,7 +43,7 @@ static void	print_startigy(t_stack *stack, double disorder)
 	if (stack->sort_algo == 0)
 	{
 		ft_putstr_fd(2, "Adaptive / ");
-		any_complexty(disorder);
+		any_complexty(disorder, stack->size);
 	}
 	else if (stack->sort_algo == 1)
 		ft_putstr_fd(2, "Simple / O(n²)\n");
@@ -81,7 +81,7 @@ static void	print_op(t_op *op)
 
 void	bench_flag(t_stack *a, t_op *op, double disorder)
 {
-	size_t	total;
+	t_ui	total;
 
 	total = op->pa + op->pb + op->ra + op->rb + op->rr + op->rra + op->rrb
 		+ op->rrr + op->sa + op->sb + op->ss;
