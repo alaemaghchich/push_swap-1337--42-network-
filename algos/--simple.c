@@ -6,13 +6,13 @@
 /*   By: amaghchi <amaghchi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 10:48:49 by amaghchi          #+#    #+#             */
-/*   Updated: 2027/01/01 08:13:35 by amaghchi         ###   ########.fr       */
+/*   Updated: 2027/01/01 16:37:31 by amaghchi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
 
-static t_ui	find_min_pos(t_stack *stack)
+static int	find_min_pos(t_stack *stack)
 {
 	t_node	*curr;
 	t_node	*min;
@@ -38,7 +38,7 @@ static t_ui	find_min_pos(t_stack *stack)
 
 static void	move_to_top(t_stack *stack, t_op *op)
 {
-	t_ui	pos;
+	int	pos;
 
 	pos = find_min_pos(stack);
 	if (pos <= (stack->size / 2))
