@@ -6,7 +6,7 @@
 /*   By: amaghchi <amaghchi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 10:53:58 by amaghchi          #+#    #+#             */
-/*   Updated: 2027/01/01 08:07:32 by amaghchi         ###   ########.fr       */
+/*   Updated: 2027/01/01 09:20:05 by amaghchi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,7 +55,7 @@ typedef struct s_stack
 {
 	t_node			*top;
 	t_node			*bottom;
-	t_ui				size;
+	int				size;
 	int				sort_algo;
 	int				is_bench;
 	double			disorder;
