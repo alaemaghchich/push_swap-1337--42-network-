@@ -82,11 +82,6 @@ make re
 
 The disorder metric is calculated as the number of inverted pairs divided by the total number of pairs in stack A:
 
-\[
-\text{disorder} = \frac{\text{number of } (i,j)\text{ pairs where }i<j\text{ and }a[i]>a[j]}
-{\text{total number of pairs}}
-\]
-
 The result is between `0.0` (sorted) and `1.0` (usually reversed). The adaptive strategy uses it as follows:
 
 - Disorder below `0.2`: selection sort
@@ -99,63 +94,67 @@ This project is shared between **amaghchi** and **mel-jana**.
 
 ### amaghchi
 
-Main responsibility: program flow, parsing, stack setup, basic utilities, and
-half of the algorithms.
+Main responsibility: program entry point, argument parsing, stack setup,
+disorder calculation, benchmark reporting, and the adaptive, simple,
+push, and rotate implementations.
 
 Files:
 
 - `push_swap.c`
 - `push_swap.h`
 - `parsing/parse_arguments.c`
-- `parsing/check_duplacate.c`
 - `stack/init.c`
 - `stack/stacks_utils.c`
 - `stack/free_stack.c`
-- `libft_tools/myAtoi.c`
 - `libft_tools/split_arg.c`
 - `libft_tools/strcmp.c`
+- `operations/rotate.c`
+- `operations/push.c`
 - `algos/count_disorder.c`
-- `algos/index.c`
 - `algos/--adaptive.c`
 - `algos/--simple.c`
+- `algos/--bench.c`
 
 Tasks:
 
-- Implement the main program flow and small-input handling.
+- Implement the main program flow and sorting dispatch.
 - Validate arguments, quoted input, duplicates, and integer limits.
-- Implement stack initialization, node management, and stack cleanup.
-- Implement integer conversion and string-splitting utilities.
-- Calculate disorder, assign normalized indexes, and implement adaptive
-  selection and selection sort.
+- Implement stack initialization, node management, stack cleanup,
+  push operations, and rotate operations.
+- Implement string splitting and stack utility functions.
+- Calculate disorder, implement adaptive strategy selection and selection
+  sort, and print benchmark statistics.
 
 ### mel-jana
 
-Main responsibility: operations, advanced algorithms, benchmark reporting,
-and build/documentation integration.
+Main responsibility: integer conversion and duplicate checking, swap
+and reverse-rotate operations, operation initialization, index assignment,
+chunk and radix sorting, and build/documentation integration.
 
 Files:
 
 - `operations/operations_init.c`
-- `operations/push.c`
 - `operations/swap.c`
-- `operations/rotate.c`
 - `operations/rev_rotate.c`
+- `parsing/check_duplicate.c`
 - `libft_tools/ft_putstr.c`
+- `libft_tools/myAtoi.c`
 - `libft_tools/ft_putnb.c`
 - `algos/check_algo.c`
 - `algos/--medium.c`
+- `algos/index.c`
 - `algos/--complex.c`
-- `algos/--bench.c`
 - `Makefile`
 - `README.md`
 
 Tasks:
 
-- Implement all stack operations and operation counters.
-- Implement forced algorithm flags and chunk/radix sorting.
-- Implement benchmark statistics and operation breakdown.
+- Implement integer conversion, duplicate checking, and output utilities.
+- Implement swap, reverse-rotate, and operation counter initialization.
+- Implement index assignment and the chunk and radix sorting algorithms.
+- Implement forced algorithm flags for medium and complex sorting.
 - Update Makefile sources and project documentation.
-- Test medium, complex, and benchmark cases.
+- Test the medium and complex strategies.
 
 ## Algorithm Explanation and Justification
 
