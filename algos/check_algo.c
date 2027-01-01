@@ -6,7 +6,7 @@
 /*   By: mel-jana <mel-jana@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 20:26:07 by mel-jana          #+#    #+#             */
-/*   Updated: 2026/12/18 05:54:25 by mel-jana         ###   ########.fr       */
+/*   Updated: 2027/01/01 16:56:18 by mel-jana         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,9 +30,6 @@ int	is_force(char *split, t_stack *stack)
 		return (1);
 	}
 	else if (CMP(split, "--adaptive") == 1)
-	{
-		stack->sort_algo = 0;
 		return (1);
-	}
 	return (0);
 }
