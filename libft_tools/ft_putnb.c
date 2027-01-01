@@ -3,16 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   ft_putnb.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mel-jana <mel-jana@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: amaghchi <amaghchi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 20:14:18 by mel-jana          #+#    #+#             */
-/*   Updated: 2026/12/19 09:02:40 by mel-jana         ###   ########.fr       */
+/*   Updated: 2027/01/01 09:24:23 by amaghchi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
 
-void	ft_putnbr(size_t nb)
+void	ft_putnbr(t_ui nb)
 {
 	char	c;
 

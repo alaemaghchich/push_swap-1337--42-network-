@@ -6,7 +6,7 @@
 /*   By: amaghchi <amaghchi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 14:30:37 by amaghchi          #+#    #+#             */
-/*   Updated: 2027/01/01 08:54:41 by amaghchi         ###   ########.fr       */
+/*   Updated: 2027/01/01 09:25:17 by amaghchi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,11 +24,11 @@ static void	any_complexty(double disorder, t_ui size)
 
 static void	print_disorder(double disorder)
 {
-	size_t	dis;
-	size_t	after_point;
+	t_ui	dis;
+	t_ui	after_point;
 
-	dis = (size_t)(disorder * 100);
-	after_point = (size_t)(disorder * 10000) % 100;
+	dis = (t_ui)(disorder * 100);
+	after_point = (t_ui)(disorder * 10000) % 100;
 	ft_putnbr(dis);
 	ft_putstr_fd(2, ".");
 	if (after_point < 10)

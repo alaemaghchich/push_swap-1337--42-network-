@@ -6,7 +6,7 @@
 /*   By: amaghchi <amaghchi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 10:53:58 by amaghchi          #+#    #+#             */
-/*   Updated: 2027/01/01 09:20:05 by amaghchi         ###   ########.fr       */
+/*   Updated: 2027/01/01 16:42:39 by amaghchi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -79,9 +79,8 @@ typedef struct s_op
 int					my_atoi(char *s, int *value);
 char				**ft_split(char *s, char c);
 int					ft_strcmp(char *s1, char *s2);
-size_t				ft_strlen(char *str);
 void				ft_putstr_fd(int fd, char *str);
-void				ft_putnbr(size_t nb);
+void				ft_putnbr(t_ui nb);
 
 // operations
 void				operations_init(t_op *op);
